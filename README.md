@@ -5,6 +5,12 @@ conveyors, B&R Power Panel PLC. The PLC signals are published over MQTT and
 the website draws the cell live. This repository also holds the cell's
 Automation Studio project (`plc/`).
 
+Live site: [inatel-robotcell-twin.netlify.app](https://inatel-robotcell-twin.netlify.app/).
+
+![The twin in demo mode: 3D view of the cell, cycle steps and PLC I/O](docs/images/twin-demo-3d.png)
+
+*Demo mode: the Jaka picks the plate while the PLC is at step 1. Values are simulated, see below.*
+
 Project overview: [docs/README.md](docs/README.md). Plan to get live data
 online: [docs/publishing-plan/](docs/publishing-plan/README.md).
 
