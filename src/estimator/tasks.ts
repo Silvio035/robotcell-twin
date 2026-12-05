@@ -84,16 +84,23 @@ export const TASKS: Record<RobotId, TaskDef> = {
         label: 'Putting the plate on the conveyor',
         path: [J.aboveConveyor, J.placeConveyor],
         defaultMs: 6500,
-        endsOn: [{ signal: 'jakaSensor', when: 'rise' }],
+        // Time only. The PLC never reads Sensor Jaka, so the cell runs even
+        // when the sensor misses the plate; waiting for it froze the twin here.
+        endsOn: [],
       },
       {
-        // DONE: Jaka DO7. The PLC then clears DI3 and starts the conveyor.
+        // DONE: Jaka DO7, and the PLC starts the conveyor on it. The conveyor
+        // stays on for seconds, so it still ends the segment when a short DO7
+        // pulse falls between two 200 ms UDP packets.
         label: 'Releasing the plate',
         path: [J.placeConveyor, J.aboveConveyor],
         defaultMs: 1500,
         grip: { at: 0, closed: false },
         meta: { item: 'plate' },
-        endsOn: [{ signal: 'jakaDo7', when: 'rise' }],
+        endsOn: [
+          { signal: 'jakaDo7', when: 'rise' },
+          { signal: 'conveyorJakaToStaubli', when: 'rise' },
+        ],
       },
       {
         label: 'Returning home',
