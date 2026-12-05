@@ -58,7 +58,7 @@ rise. `Stäubli DI12` is a 1 s pulse at the start of step 2, enough for the
 | Object | Moves when |
 |---|---|
 | Plate: Jaka table → Jaka gripper | Jaka gripper closes in "Picking the plate" |
-| Plate: → conveyor | Jaka gripper opens on the conveyor (`Sensor Jaka` already sees it) |
+| Plate: → conveyor | Jaka gripper opens on the conveyor |
 | Plate: along the conveyor | Conveyor output on; speed learned from "conveyor on" → `Sensor Stäubli` |
 | Plate: → Stäubli gripper → table | Stäubli gripper closes at the conveyor end / opens on the Stäubli table |
 | Part n: plate → gripper → board | Stäubli gripper closes at hole n / opens at board slot n. Parts still in the plate move with it |
@@ -77,8 +77,8 @@ the real cell.
 |---|---|---|
 | Home, waiting for the PLC | home | `Jaka DI3` high (PLC step 0) |
 | Picking the plate | abovePlate → pickPlate → abovePlate | `Jaka DO5` rises *(optional)* |
-| Putting the plate on the conveyor | aboveConveyor → placeConveyor | `Sensor Jaka` rises |
-| Releasing the plate | placeConveyor (gripper opens) → aboveConveyor | `Jaka DO7` rises (the Jaka program sets it after lifting clear of the plate) |
+| Putting the plate on the conveyor | aboveConveyor → placeConveyor | time (`Sensor Jaka` is not waited for: the PLC never reads it, so the cell runs even when it misses the plate) |
+| Releasing the plate | placeConveyor (gripper opens) → aboveConveyor | `Jaka DO7` rises, or the Jaka → Stäubli conveyor turns on (the PLC starts it on `Jaka DO7`; it catches a DO7 pulse shorter than one 200 ms packet) |
 | Returning home | aboveConveyor → home | time |
 
 ### Stäubli TS60 (4-axis SCARA)
